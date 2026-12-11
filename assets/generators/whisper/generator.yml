@@ -2,3 +2,5 @@
 version: 1
 name: "Whisper"
 regex: "Whisper"
+animated: false
+preview: preview.png

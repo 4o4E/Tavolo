@@ -24,6 +24,7 @@ object RubHandler : FramesHandler {
 
     override val name = "搓"
     override val regex = Regex("(?i)rub|搓|cuo")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

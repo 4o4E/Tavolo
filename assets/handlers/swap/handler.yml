@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "交换色相"
 regex: "(?i)swap|交换色相"
+animated: false
+preview: preview.png

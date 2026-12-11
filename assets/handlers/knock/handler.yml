@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "敲"
 regex: "(?i)敲|qiao|knock"
+animated: false
+preview: preview.png

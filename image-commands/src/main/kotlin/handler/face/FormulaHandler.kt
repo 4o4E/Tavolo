@@ -19,6 +19,8 @@ object FormulaHandler : FramesHandler {
 
     override val name = "formula"
     override val regex = Regex("(?i)formula|公式")
+    override val isAnimated = true
+    override val previewFrameIndex = 36
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

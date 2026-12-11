@@ -27,6 +27,7 @@ object EggHandler : FramesHandler {
 
     override val name = "egg"
     override val regex = Regex("(?i)egg")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

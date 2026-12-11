@@ -7,3 +7,5 @@ fonts:
     file: fonts/GlowSansSC-Normal-Heavy.otf
   - name: rog-sans-srf-std-bold
     file: fonts/RoGSanSrfStd-Bd.otf
+animated: false
+preview: preview.png

@@ -25,6 +25,7 @@ object EatHandler : FramesHandler {
 
     override val name = "eat"
     override val regex = Regex("(?i)eat")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

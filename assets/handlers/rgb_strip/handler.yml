@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "RgbStrip"
 regex: "(?i)rgbstrip"
+animated: true
+preview: preview.png

@@ -25,6 +25,7 @@ object SkipHandler : FramesHandler {
 
     override val name = "skip"
     override val regex = Regex("(?i)skip")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

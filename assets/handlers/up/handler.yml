@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "up"
 regex: "(?i)up"
+animated: true
+preview: preview.png

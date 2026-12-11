@@ -25,6 +25,7 @@ object FondleHandler : FramesHandler {
 
     override val name = "fondle"
     override val regex = Regex("(?i)fondle")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

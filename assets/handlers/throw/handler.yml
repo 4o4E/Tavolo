@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "丢"
 regex: "(?i)丢|diu|throw"
+animated: false
+preview: preview.png

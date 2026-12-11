@@ -16,3 +16,5 @@ fonts:
     file: fonts/YGODIY-MatrixBoldSmallCaps.ttf
   - name: fot-rodin-pro-m
     file: fonts/FOT-Rodin Pro M.ttf
+animated: false
+preview: preview.png

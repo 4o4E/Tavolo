@@ -15,6 +15,8 @@ import top.e404.tavolo.util.*
 object RgbHandler : FramesHandler {
     override val name = "Rgb"
     override val regex = Regex("(?i)rgb")
+    override val isAnimated = true
+    override val previewFrameIndex = 3
     override suspend fun handleFrames(
         frames: MutableList<Frame>,
         args: MutableMap<String, String>,

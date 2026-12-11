@@ -23,6 +23,7 @@ object RuaHandler : FramesHandler {
 
     override val name = "rua"
     override val regex = Regex("(?i)rua")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

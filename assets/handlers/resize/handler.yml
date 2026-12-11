@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "缩放"
 regex: "(?i)缩放|resize|sf"
+animated: false
+preview: preview.png

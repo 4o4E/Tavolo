@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "龙鸣"
 regex: "龙鸣|(?i)lm"
+animated: false
+preview: preview.png

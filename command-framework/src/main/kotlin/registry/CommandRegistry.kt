@@ -22,6 +22,8 @@ data class CommandDescriptor(
     val name: String,
     val regex: Regex,
     val version: Int,
+    val animated: Boolean = false,
+    val previewPath: String? = null,
 )
 
 class RegisteredHandler internal constructor(
@@ -151,16 +153,23 @@ class ResourceCommandLoader(
         val version: Int,
         val name: String,
         val regex: String,
+        val animated: Boolean,
+        val preview: String?,
     ) {
-        fun toDescriptor(category: CommandCategory, type: CommandType): CommandDescriptor =
-            CommandDescriptor(
+        fun toDescriptor(category: CommandCategory, type: CommandType): CommandDescriptor {
+            val baseDir = if (category == CommandCategory.HANDLER) "handlers" else "generators"
+            val resolvedPreview = preview?.takeIf { it.isNotBlank() }?.let { "$baseDir/$id/$it" }
+            return CommandDescriptor(
                 id = id,
                 category = category,
                 type = type,
                 name = name,
                 regex = Regex(regex),
                 version = version,
+                animated = animated,
+                previewPath = resolvedPreview,
             )
+        }
 
         companion object {
             fun parse(text: String): CommandConfig {
@@ -172,6 +181,8 @@ class ResourceCommandLoader(
                     version = fields["version"]?.toIntOrNull() ?: 1,
                     name = name,
                     regex = fields["regex"]?.ifBlank { name } ?: name,
+                    animated = fields["animated"].equals("true", ignoreCase = true),
+                    preview = fields["preview"]?.takeIf { it.isNotBlank() },
                 )
             }
 

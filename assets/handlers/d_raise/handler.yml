@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "DRaise"
 regex: "(?i)DRaise"
+animated: true
+preview: preview.png

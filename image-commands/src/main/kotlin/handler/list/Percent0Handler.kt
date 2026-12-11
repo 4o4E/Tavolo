@@ -17,6 +17,7 @@ import kotlin.math.min
 object Percent0Handler : FramesHandler {
     override val name = "Percent0"
     override val regex = Regex("(\\d{1,2}|100)%")
+    override val isAnimated = true
     override suspend fun handleFrames(
         frames: MutableList<Frame>,
         args: MutableMap<String, String>,

@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "拍"
 regex: "(?i)拍|pai"
+animated: false
+preview: preview.png

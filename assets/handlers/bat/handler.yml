@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "bat"
 regex: "(?i)bat"
+animated: true
+preview: preview.png

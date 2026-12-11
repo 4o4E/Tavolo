@@ -20,6 +20,7 @@ object Hold3Handler : FramesHandler {
 
     override val name = "Hold3"
     override val regex = Regex("(?i)Hold3")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

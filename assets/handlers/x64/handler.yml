@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "x64"
 regex: "(?i)x64|64x"
+animated: false
+preview: preview.png

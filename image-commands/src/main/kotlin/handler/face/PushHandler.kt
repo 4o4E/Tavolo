@@ -28,6 +28,7 @@ object PushHandler : FramesHandler {
 
     override val name = "推"
     override val regex = Regex("(?i)推|tui|push")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

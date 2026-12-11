@@ -24,6 +24,7 @@ object TouchHandler : FramesHandler {
 
     override val name = "Touch"
     override val regex = Regex("摸|(?i)mo|touch")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

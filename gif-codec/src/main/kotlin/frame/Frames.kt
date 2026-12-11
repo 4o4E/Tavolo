@@ -3,6 +3,7 @@ package top.e404.tavolo.frame
 import org.jetbrains.skia.*
 import top.e404.tavolo.gif.gif
 import top.e404.tavolo.util.*
+import kotlin.coroutines.coroutineContext
 import kotlin.math.max
 
 /**
@@ -79,20 +80,26 @@ suspend fun List<Frame>.handleIndexed(
 fun MutableList<Frame>.common(
     args: Map<String, String>
 ) = apply {
+    if (this is PreviewFrameList) {
+        applyCommonArgs(singleValue, args)
+        return@apply
+    }
+    onEach { frame -> applyCommonArgs(frame, args) }
+}
+
+private fun applyCommonArgs(frame: Frame, args: Map<String, String>) {
     // 每一帧的持续时长 单位ms
     val duration = args["d"]?.toIntOrNull()
     // 图片宽度
     val width = args["w"]?.toIntOrNull()
     // 图片高度
     val height = args["h"]?.toIntOrNull()
-    onEach { frame ->
-        duration?.let { frame.duration = it }
-        if (width == null && height == null) return@onEach
-        frame.handleImage {
-            val w = width ?: it.width
-            val h = height ?: it.height
-            it.resize(w, h, false)
-        }
+    duration?.let { frame.duration = it }
+    if (width == null && height == null) return
+    frame.handleImage {
+        val w = width ?: it.width
+        val h = height ?: it.height
+        it.resize(w, h, false)
     }
 }
 
@@ -121,12 +128,19 @@ suspend fun List<Frame>.withCanvas(
 suspend fun MutableList<Frame>.replenish(
     count: Int,
     block: Frame.() -> Unit = {}
-) = run {
+): MutableList<Frame> {
     require(isNotEmpty()) { "gif帧数必须大于0" }
     require(count > 0) { "目标帧数必须大于0" }
+    val preview = coroutineContext[SingleFramePreviewContext]
+    if (preview != null) {
+        val single = if (this is PreviewFrameList) singleValue else first()
+        single.block()
+        val targetIndex = preview.targetIndex.coerceIn(0, count - 1)
+        return PreviewFrameList(single, count, targetIndex)
+    }
     pmap(block)
-    if (size >= count) return@run this
-    List(count) { index ->
+    if (size >= count) return this
+    return List(count) { index ->
         this[index % size].clone()
     }.toMutableList()
 }

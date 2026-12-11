@@ -84,6 +84,21 @@ tasks.register("validateCommandAssets") {
                 }
                 .toMap()
 
+        fun validatePreviewAndAnimated(dir: File, fields: Map<String, String>) {
+            fields["animated"]?.let { raw ->
+                if (raw !in setOf("true", "false")) {
+                    fail("animated 只允许 true 或 false: ${dir.name} ($raw)")
+                }
+            }
+            fields["preview"]?.let { raw ->
+                val file = resolveRelative(dir, raw)
+                if (!file.isFile) fail("preview 指向的文件不存在: ${dir.name}/$raw")
+                if (file.extension.lowercase() !in setOf("png", "jpg", "jpeg", "webp")) {
+                    fail("preview 只允许 png/jpg/jpeg/webp: ${dir.name}/${file.name}")
+                }
+            }
+        }
+
         val versionFile = commandAssetsDir.resolve("version.yml")
         if (!versionFile.isFile) fail("资源目录缺少 version.yml: ${versionFile.absolutePath}")
         val versionText = versionFile.readText()
@@ -112,6 +127,7 @@ tasks.register("validateCommandAssets") {
                 if (!dir.resolve(layout).isFile) fail("template handler 缺少 layout.yml: ${dir.name}")
             }
             validateConfiguredFiles(dir, text)
+            validatePreviewAndAnimated(dir, fields)
         }
 
         generatorsDir.listFiles()?.filter { it.isDirectory }?.forEach { dir ->
@@ -129,6 +145,7 @@ tasks.register("validateCommandAssets") {
                 fail("generator.yml 不允许声明 layout: ${dir.name}")
             }
             validateConfiguredFiles(dir, text)
+            validatePreviewAndAnimated(dir, fields)
         }
     }
 }

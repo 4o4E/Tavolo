@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "Pane"
 regex: "(?i)pane"
+animated: false
+preview: preview.png

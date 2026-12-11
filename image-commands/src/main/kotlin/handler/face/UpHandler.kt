@@ -27,6 +27,7 @@ object UpHandler : FramesHandler {
 
     override val name = "up"
     override val regex = Regex("(?i)up")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

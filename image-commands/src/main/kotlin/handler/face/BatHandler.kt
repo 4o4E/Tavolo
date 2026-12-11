@@ -25,6 +25,7 @@ object BatHandler : FramesHandler {
 
     override val name = "bat"
     override val regex = Regex("(?i)bat")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

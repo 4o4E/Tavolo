@@ -25,6 +25,7 @@ object PatMelonHandler : FramesHandler {
 
     override val name = "Gua"
     override val regex = Regex("(?i)瓜|gua")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

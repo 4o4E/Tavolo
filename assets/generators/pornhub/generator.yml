@@ -2,3 +2,5 @@
 version: 1
 name: "Pornhub"
 regex: "Pornhub"
+animated: false
+preview: preview.png

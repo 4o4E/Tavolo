@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "Lattice"
 regex: "(?i)lattice|方格化?|fgh?"
+animated: false
+preview: preview.png

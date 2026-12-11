@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "ShakeImage"
 regex: "(?i)shakeImage|shakeImg|si"
+animated: true
+preview: preview.png

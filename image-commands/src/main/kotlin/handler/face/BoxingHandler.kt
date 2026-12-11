@@ -32,6 +32,7 @@ object BoxingHandler : FramesHandler {
 
     override val name = "boxing"
     override val regex = Regex("(?i)boxing")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

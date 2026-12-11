@@ -9,6 +9,8 @@ dependencies {
     api(project(":gif-codec"))
 
     implementation(kotlinx("serialization-core-jvm", Versions.KOTLINX_SERIALIZATION))
+    compileOnly(skiko("windows-x64"))
+    compileOnly(skiko("linux-x64"))
 
     testImplementation(kotlin("test", Versions.KOTLIN))
     testImplementation(skiko("windows-x64"))

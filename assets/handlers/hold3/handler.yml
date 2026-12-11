@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "Hold3"
 regex: "(?i)Hold3"
+animated: true
+preview: preview.png

@@ -14,6 +14,8 @@ import kotlin.math.sqrt
 object DRaiseHandler : FramesHandler {
     override val name = "DRaise"
     override val regex = Regex("(?i)DRaise")
+    override val isAnimated = true
+    override val previewFrameIndex = 6
     override suspend fun handleFrames(
         frames: MutableList<Frame>,
         args: MutableMap<String, String>,

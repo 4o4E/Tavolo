@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "浮雕"
 regex: "(?i)浮雕|fd|emboss"
+animated: false
+preview: preview.png

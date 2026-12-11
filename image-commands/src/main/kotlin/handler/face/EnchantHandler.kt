@@ -17,6 +17,7 @@ object EnchantHandler : FramesHandler {
 
     override val name = "enchant"
     override val regex = Regex("附魔|(?i)enchant")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

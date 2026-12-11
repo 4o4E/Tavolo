@@ -33,6 +33,7 @@ object PeasHandler : FramesHandler {
 
     override val name = "peas"
     override val regex = Regex("(?i)peas")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

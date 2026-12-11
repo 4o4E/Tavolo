@@ -2,3 +2,5 @@
 version: 1
 name: "Card"
 regex: "Card"
+animated: false
+preview: preview.png

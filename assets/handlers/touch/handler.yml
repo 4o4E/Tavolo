@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "Touch"
 regex: "摸|(?i)mo|touch"
+animated: true
+preview: preview.png

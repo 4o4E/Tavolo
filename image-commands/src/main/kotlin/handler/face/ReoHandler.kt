@@ -25,6 +25,7 @@ object ReoHandler : FramesHandler {
 
     override val name = "Reo"
     override val regex = Regex("(?i)reo")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

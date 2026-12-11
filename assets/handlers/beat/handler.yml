@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "tm"
 regex: "(?i)铁咩|tm"
+animated: false
+preview: preview.png

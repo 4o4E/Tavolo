@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "晶格化"
 regex: "晶格化(?i)|lowPoly"
+animated: false
+preview: preview.png

@@ -13,6 +13,7 @@ import top.e404.tavolo.util.*
 object RgbStripHandler : FramesHandler {
     override val name = "RgbStrip"
     override val regex = Regex("(?i)rgbstrip")
+    override val isAnimated = true
     override suspend fun handleFrames(
         frames: MutableList<Frame>,
         args: MutableMap<String, String>,

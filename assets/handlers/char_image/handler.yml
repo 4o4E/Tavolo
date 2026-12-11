@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "字符画"
 regex: "(?i)字符画|zfh"
+animated: false
+preview: preview.png

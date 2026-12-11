@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "彩色浮雕"
 regex: "(?i)彩色浮雕|cfd|fdc|EmbossColor|EmbossC"
+animated: false
+preview: preview.png

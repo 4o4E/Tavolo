@@ -1,10 +1,12 @@
 package top.e404.tavolo.generator.list
 
+import kotlinx.coroutines.CancellationException
 import top.e404.tavolo.annotation.ImageGenerator
 import org.jetbrains.skia.*
 import top.e404.tavolo.util.Colors
 import top.e404.tavolo.TavoloFonts
 import top.e404.tavolo.frame.Frame
+import top.e404.tavolo.frame.PreviewResult
 import top.e404.tavolo.generator.FramesGenerator
 import top.e404.tavolo.util.asColor
 import top.e404.tavolo.util.withCanvas
@@ -15,7 +17,7 @@ object ShakeTextGenerator : FramesGenerator {
     private const val fontSpace = 5
     private const val padding = 10
     private const val fontSize = 60F
-    private val font = TavoloFonts.font(TavoloFonts.YAHEI, fontSize)
+    private val font by lazy { TavoloFonts.font(TavoloFonts.YAHEI, fontSize) }
 
     /**
      * 生成抖动gif
@@ -72,6 +74,22 @@ object ShakeTextGenerator : FramesGenerator {
     }
 
     private fun random(shakeSize: Int) = Random.Default.nextInt(shakeSize * 2).toFloat()
+
+    override val isAnimated: Boolean = true
+
+    override suspend fun generatePreview(args: MutableMap<String, String>): PreviewResult {
+        return try {
+            val text = args["text"]!!
+            val color = args["color"]?.asColor() ?: Colors.BLUE_GREEN.argb
+            val bg = args["bg"]?.asColor() ?: Colors.BG.argb
+            val size = args["size"]?.toIntOrNull() ?: 20
+            PreviewResult(image = shake(text, color, bg, size.coerceIn(1, 100)), animated = true)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            PreviewResult(image = null, animated = true, failMsg = t.message, throwable = t)
+        }
+    }
 
     override suspend fun generate(args: MutableMap<String, String>): MutableList<Frame> {
         val text = args["text"]!!

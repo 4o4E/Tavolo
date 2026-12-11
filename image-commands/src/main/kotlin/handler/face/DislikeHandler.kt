@@ -25,6 +25,7 @@ object DislikeHandler : FramesHandler {
 
     override val name = "嫌弃"
     override val regex = Regex("(?i)嫌弃|xq")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

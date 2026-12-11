@@ -3,3 +3,5 @@ type: kotlin
 version: 1
 name: "shiny"
 regex: "(?i)shiny"
+animated: false
+preview: preview.png

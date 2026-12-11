@@ -12,6 +12,7 @@ import kotlin.math.*
 object WarpHandler : FramesHandler {
     override val name = "扭曲"
     override val regex = Regex("扭曲|(?i)warp")
+    override val isAnimated = true
 
     override suspend fun handleFrames(
         frames: MutableList<Frame>,

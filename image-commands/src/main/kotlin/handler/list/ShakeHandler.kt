@@ -12,6 +12,8 @@ import top.e404.tavolo.util.withCanvas
 object ShakeHandler : FramesHandler {
     override val name = "ShakeImage"
     override val regex = Regex("(?i)shakeImage|shakeImg|si")
+    override val isAnimated = true
+    override val previewFrameIndex = 1
     override suspend fun handleFrames(
         frames: MutableList<Frame>,
         args: MutableMap<String, String>,
