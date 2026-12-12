@@ -14,6 +14,8 @@ import top.e404.tavolo.remix.RemixConfig
 import top.e404.tavolo.remix.RemixEngine
 import top.e404.tavolo.util.FontManager
 import top.e404.tavolo.util.bytes
+import top.e404.tavolo.util.drawImageRectSmooth
+import top.e404.tavolo.util.resize
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
@@ -125,9 +127,7 @@ class GenerateCommandPreviewsManualTest {
         val scale = maxSide.toFloat() / maxDim.toFloat()
         val w = (image.width * scale).toInt().coerceAtLeast(1)
         val h = (image.height * scale).toInt().coerceAtLeast(1)
-        val surface = Surface.makeRasterN32Premul(w, h)
-        surface.canvas.drawImageRect(image, Rect.makeWH(w.toFloat(), h.toFloat()))
-        return surface.makeImageSnapshot()
+        return image.resize(w, h, smooth = true)
     }
 
     private fun buildRemixFilmstrip(frames: List<Image>): Image {
@@ -146,7 +146,7 @@ class GenerateCommandPreviewsManualTest {
                 val rect = Rect.makeXYWH(x, pad.toFloat(), w, cellH.toFloat())
                 save()
                 clipRRect(RRect.makeXYWH(rect.left, rect.top, rect.width, rect.height, 10F), antiAlias = true)
-                drawImageRect(img, rect)
+                drawImageRectSmooth(img, rect)
                 restore()
                 x += w + gap
             }

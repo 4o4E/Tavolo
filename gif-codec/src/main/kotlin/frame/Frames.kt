@@ -99,7 +99,7 @@ private fun applyCommonArgs(frame: Frame, args: Map<String, String>) {
     frame.handleImage {
         val w = width ?: it.width
         val h = height ?: it.height
-        it.resize(w, h, false)
+        it.resize(w, h, smooth = true)
     }
 }
 
@@ -170,6 +170,6 @@ class Frame(
         val rate = limit / max
         val w = image.width * rate
         val h = image.height * rate
-        image = image.resize(w.toInt(), h.toInt())
+        image = image.resize(w.toInt(), h.toInt(), smooth = true)
     }
 }

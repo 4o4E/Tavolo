@@ -10,6 +10,7 @@ import top.e404.tavolo.frame.FramesHandler
 import top.e404.tavolo.frame.HandleResult
 import top.e404.tavolo.frame.HandleResult.Companion.result
 import top.e404.tavolo.frame.handle
+import top.e404.tavolo.util.drawImageRectSmooth
 import top.e404.tavolo.util.newSurface
 import top.e404.tavolo.util.subCenter
 import top.e404.tavolo.util.withCanvas
@@ -183,7 +184,7 @@ object YgoHandler : FramesHandler {
             }
             return card.newSurface().withCanvas {
                 drawImage(card, 0F, 0F)
-                drawImageRect(img, rectImage)
+                drawImageRectSmooth(img, rectImage)
                 // name
                 ParagraphBuilder(contextNameBlack, fonts)
                     .addText(name ?: "")
@@ -204,10 +205,10 @@ object YgoHandler : FramesHandler {
                     .paint(this, 63F, 922F)
                 // attr
                 val attrImage = monsterAttrAllow[args["attr"]]?.invoke() ?: attrLight
-                drawImageRect(attrImage, rectAttr)
+                drawImageRectSmooth(attrImage, rectAttr)
                 // lv
                 repeat((args["lv"]?.toIntOrNull() ?: 4).coerceIn(0, 12)) {
-                    drawImageRect(level, Rect.makeXYWH(740F - (it + 1) * 49 - it * 7, 146F, 49F, 49F))
+                    drawImageRectSmooth(level, Rect.makeXYWH(740F - (it + 1) * 49 - it * 7, 146F, 49F, 49F))
                 }
                 // line
                 drawRect(rectLine, paint)
@@ -220,7 +221,7 @@ object YgoHandler : FramesHandler {
                 // copyright
                 val copyright = TextLine.make(args["copyright"] ?: "ⓒスタジオ·ダイス /集英社·テレビ東京·KONAMI", fontCopyright)
                 drawTextLine(copyright, 730F - copyright.width, 1147F, paint)
-                drawImageRect(logo, rectLogo)
+                drawImageRectSmooth(logo, rectLogo)
             }
         }),
         SPELL("魔法", "通常", listOf("通常", "场地", "速攻", "永续", "仪式", "装备"), fun(
@@ -231,7 +232,7 @@ object YgoHandler : FramesHandler {
             args: MutableMap<String, String>
         ) = spell.newSurface().withCanvas {
             drawImage(spell, 0F, 0F)
-            drawImageRect(img, rectImage)
+            drawImageRectSmooth(img, rectImage)
             // name
             ParagraphBuilder(contextNameWhite, fonts)
                 .addText(name ?: "")
@@ -257,7 +258,7 @@ object YgoHandler : FramesHandler {
                     .build()
                     .layout(690F)
                     .paint(this, 484F, 148F)
-                drawImageRect(typeImage, rectType)
+                drawImageRectSmooth(typeImage, rectType)
                 ParagraphBuilder(contextType, fonts)
                     .addText("】")
                     .build()
@@ -265,13 +266,13 @@ object YgoHandler : FramesHandler {
                     .paint(this, 716F, 148F)
             }
             // attr
-            drawImageRect(attrSpell, rectAttr)
+            drawImageRectSmooth(attrSpell, rectAttr)
             // id
             args["id"]?.let { drawTextLine(TextLine.make(it, fontId), 42F, 1147F, paint) }
             // copyright
             val copyright = TextLine.make(args["copyright"] ?: "ⓒスタジオ·ダイス /集英社·テレビ東京·KONAMI", fontCopyright)
             drawTextLine(copyright, 730F - copyright.width, 1147F, paint)
-            drawImageRect(logo, rectLogo)
+            drawImageRectSmooth(logo, rectLogo)
         }),
         TRAP("陷阱", "通常", listOf("通常", "反击", "永续"), fun(
             img: Image,
@@ -281,7 +282,7 @@ object YgoHandler : FramesHandler {
             args: MutableMap<String, String>
         ) = trap.newSurface().withCanvas {
             drawImage(trap, 0F, 0F)
-            drawImageRect(img, rectImage)
+            drawImageRectSmooth(img, rectImage)
             // name
             ParagraphBuilder(contextNameWhite, fonts)
                 .addText(name ?: "")
@@ -307,7 +308,7 @@ object YgoHandler : FramesHandler {
                     .build()
                     .layout(690F)
                     .paint(this, 484F, 148F)
-                drawImageRect(typeImage, rectType)
+                drawImageRectSmooth(typeImage, rectType)
                 ParagraphBuilder(contextType, fonts)
                     .addText("】")
                     .build()
@@ -315,13 +316,13 @@ object YgoHandler : FramesHandler {
                     .paint(this, 716F, 148F)
             }
             // attr
-            drawImageRect(attrTrap, rectAttr)
+            drawImageRectSmooth(attrTrap, rectAttr)
             // id
             args["id"]?.let { drawTextLine(TextLine.make(it, fontId), 42F, 1147F, paint) }
             // copyright
             val copyright = TextLine.make(args["copyright"] ?: "ⓒスタジオ·ダイス /集英社·テレビ東京·KONAMI", fontCopyright)
             drawTextLine(copyright, 730F - copyright.width, 1147F, paint)
-            drawImageRect(logo, rectLogo)
+            drawImageRectSmooth(logo, rectLogo)
         });
     }
 

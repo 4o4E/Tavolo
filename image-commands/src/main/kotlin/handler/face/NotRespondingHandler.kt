@@ -10,6 +10,7 @@ import top.e404.tavolo.frame.FramesHandler
 import top.e404.tavolo.frame.HandleResult.Companion.result
 import top.e404.tavolo.frame.common
 import top.e404.tavolo.frame.handle
+import top.e404.tavolo.util.drawImageRectSmooth
 import top.e404.tavolo.util.withCanvas
 
 @ImageHandler("not_responding")
@@ -51,7 +52,7 @@ object NotRespondingHandler : FramesHandler {
                 // 主体
                 drawImage(image, 0F, 23F, colorPaint)
                 // 图标
-                drawImageRect(image, rect)
+                drawImageRectSmooth(image, rect)
                 // 文本
                 drawTextLine(TextLine.make(title, font), 24F, 17F, whitePaint)
                 // 右上角图标

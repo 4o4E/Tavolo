@@ -24,7 +24,27 @@ fun Image.sub(
 }
 
 /**
- * 使用`双线性插值`和`最邻近过滤`进行图像绘制
+ * 使用双线性插值与线性 mipmap 抗锯齿进行图像绘制。
+ *
+ * @see Canvas.drawImageRect
+ */
+fun Canvas.drawImageRectSmooth(
+    image: Image,
+    dst: Rect,
+    src: Rect = Rect.makeWH(image.width.toFloat(), image.height.toFloat()),
+    paint: Paint? = null,
+    block: Paint.() -> Unit = {},
+) = drawImageRect(
+    image,
+    src,
+    dst,
+    FilterMipmap(FilterMode.LINEAR, MipmapMode.LINEAR),
+    paint?.apply(block),
+    true
+)
+
+/**
+ * 使用双线性插值与线性 mipmap 抗锯齿进行图像绘制。
  *
  * @see Canvas.drawImageRect
  */
@@ -38,7 +58,7 @@ fun Canvas.drawImageRectNearest(
     image,
     src,
     dst,
-    FilterMipmap(FilterMode.LINEAR, MipmapMode.NEAREST),
+    FilterMipmap(FilterMode.LINEAR, MipmapMode.LINEAR),
     paint?.apply(block),
     false
 )
@@ -84,7 +104,7 @@ fun Canvas.drawImageRRect(
     image: Image,
     src: Rect,
     dst: RRect,
-    samplingMode: FilterMipmap = FilterMipmap(FilterMode.LINEAR, MipmapMode.NEAREST),
+    samplingMode: FilterMipmap = FilterMipmap(FilterMode.LINEAR, MipmapMode.LINEAR),
     paint: Paint? = null,
     strict: Boolean = true
 ) {
@@ -157,7 +177,7 @@ fun Image.subCenter(size: Int? = null): Image {
     val x = abs(width - min) / 2
     val y = abs(height - min) / 2
     return sub(x, y, min, min).run {
-        size?.let { s -> resize(s, s) } ?: this
+        size?.let { s -> resize(s, s, smooth = true) } ?: this
     }
 }
 
@@ -215,7 +235,8 @@ fun Image.rotate(angel: Float): Image {
             // 设置旋转
             rotate(a)
             // 绘制
-            drawImage(this@rotate, 0F, 0F)
+            val src = Rect.makeWH(this@rotate.width.toFloat(), this@rotate.height.toFloat())
+            drawImageRectSmooth(this@rotate, src, src)
         }
         makeImageSnapshot()
     }

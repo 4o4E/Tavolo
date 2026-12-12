@@ -25,10 +25,10 @@ object JszzHandler : FramesHandler {
             bg.newSurface().withCanvas {
                 drawImage(bg, 0F, 0F)
                 val face = it.subCenter().rotate(337F)
-                drawImageRect(
-                    face,
-                    Rect.makeWH(face.width.toFloat(), face.height.toFloat()),
-                    Rect.makeXYWH(-174F, -22F, 1075F, 1075F)
+                drawImageRectSmooth(
+                    image = face,
+                    dst = Rect.makeXYWH(-174F, -22F, 1075F, 1075F),
+                    src = Rect.makeWH(face.width.toFloat(), face.height.toFloat()),
                 )
             }
         }

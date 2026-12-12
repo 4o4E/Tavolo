@@ -36,7 +36,7 @@ object FormulaHandler : FramesHandler {
                 if (image.width.toFloat() / image.height > 16F / 9) {
                     val h = image.width * cover.height / cover.width
                     val w = image.width
-                    drawImageRect(
+                    drawImageRectSmooth(
                         image = cover,
                         dst = Rect.makeXYWH(
                             l = (image.width - w) / 2F,
@@ -50,7 +50,7 @@ object FormulaHandler : FramesHandler {
                 val w = image.height * cover.width / cover.height
                 val h = image.height
                 // 图片宽高比小于16:9
-                drawImageRect(
+                drawImageRectSmooth(
                     image = cover,
                     dst = Rect.makeXYWH(
                         l = (image.width - w) / 2F,

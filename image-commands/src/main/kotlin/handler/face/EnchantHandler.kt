@@ -28,7 +28,7 @@ object EnchantHandler : FramesHandler {
         return frames.common(args).replenish(count, Frame::limitAsGif).result {
             val image = frames.first().image
             val size = min(max(image.width, image.height), 400) * 3
-            val resize = bg.resize(size, size)
+            val resize = bg.resize(size, size, smooth = true)
             val unit = size / (count - 1)
             pmapIndexed { index ->
                 limitAsGif(400F)

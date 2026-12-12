@@ -31,10 +31,10 @@ object NationalFaceHandler : FramesHandler {
                     val w = center.width.toFloat()
                     val h = center.height.toFloat()
                     drawImage(center, 0F, 0F)
-                    drawImageRect(
-                        cover,
-                        Rect.makeWH(cover.width.toFloat(), cover.height.toFloat()),
-                        Rect.makeWH(w, h)
+                    drawImageRectSmooth(
+                        image = cover,
+                        dst = Rect.makeWH(w, h),
+                        src = Rect.makeWH(cover.width.toFloat(), cover.height.toFloat()),
                     )
                 }
             }

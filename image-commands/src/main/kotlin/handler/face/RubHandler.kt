@@ -9,6 +9,7 @@ import top.e404.tavolo.annotation.ImageHandler
 import top.e404.tavolo.frame.*
 import top.e404.tavolo.frame.HandleResult.Companion.result
 import top.e404.tavolo.handler.DrawData
+import top.e404.tavolo.util.drawImageRectSmooth
 import top.e404.tavolo.util.round
 import top.e404.tavolo.util.withCanvas
 
@@ -36,7 +37,7 @@ object RubHandler : FramesHandler {
             Surface.makeRasterN32Premul(w, h).withCanvas {
                 drawRect(bgRect, paint)
                 ddList[i].draw(this, image, src)
-                drawImageRect(bgList[i], bgRect)
+                drawImageRectSmooth(bgList[i], bgRect)
             }
         }
     }

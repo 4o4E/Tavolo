@@ -7,6 +7,7 @@ import top.e404.tavolo.annotation.ImageHandler
 import top.e404.tavolo.frame.*
 import top.e404.tavolo.frame.HandleResult.Companion.result
 import top.e404.tavolo.handler.DrawData
+import top.e404.tavolo.util.drawImageRectSmooth
 import top.e404.tavolo.util.round
 import top.e404.tavolo.util.withCanvas
 
@@ -35,7 +36,7 @@ object BatHandler : FramesHandler {
             handleIndexed { index, image ->
                 val src = Rect.makeWH(image.width.toFloat(), image.height.toFloat())
                 Surface.makeRasterN32Premul(w, h).withCanvas {
-                    drawImageRect(bgList[index % 8], bgRect)
+                    drawImageRectSmooth(bgList[index % 8], bgRect)
                     ddList[index % 8].draw(this, image, src)
                 }
             }

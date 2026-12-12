@@ -7,6 +7,7 @@ import org.jetbrains.skia.Surface
 import top.e404.tavolo.annotation.ImageHandler
 import top.e404.tavolo.frame.*
 import top.e404.tavolo.frame.HandleResult.Companion.result
+import top.e404.tavolo.util.drawImageRectSmooth
 import top.e404.tavolo.util.newSurface
 import top.e404.tavolo.util.round
 import top.e404.tavolo.util.withCanvas
@@ -36,7 +37,7 @@ object CrawlHandler : FramesHandler {
                 val bg = getBg(range.random())
                 val size = 144
                 Surface.makeRasterN32Premul(720, 720).withCanvas {
-                    drawImageRect(bg, rect)
+                    drawImageRectSmooth(bg, rect)
                     drawImage(it.round(size), 0F, size * 4F)
                 }
             }
